@@ -76,6 +76,14 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;flex:1}
 .flt label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}.flt label b{color:var(--ink)}
 .flt select,.srch input{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;width:100%}
 .flt input[type=range]{width:100%;accent-color:var(--pitch);min-height:36px;margin:0}
+.cote{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}.cote b{color:var(--ink)}
+.dr{position:relative;height:36px}
+.dr::before{content:"";position:absolute;left:8px;right:8px;top:16px;height:4px;border-radius:2px;background:var(--line)}
+.dr::after{content:"";position:absolute;top:16px;height:4px;border-radius:2px;background:var(--pitch);left:calc(8px + (100% - 16px) * var(--l,0));right:calc(8px + (100% - 16px) * var(--r,0))}
+.dr input[type=range]{position:absolute;inset:0;width:100%;-webkit-appearance:none;appearance:none;background:none;pointer-events:none;z-index:1}
+.dr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:22px;height:22px;border-radius:50%;background:var(--pitch);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--pitch);cursor:pointer}
+.dr input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--pitch);border:3px solid var(--bg);cursor:pointer}
+.dr input::-webkit-slider-runnable-track{background:none}.dr input::-moz-range-track{background:none}
 .rng{display:flex;gap:6px;align-items:center}.rng select{flex:1}
 .flt .chk{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:14px;align-self:end;line-height:1.2}.chk input{width:22px;height:22px;accent-color:var(--pitch)}
 .srch{max-width:900px;margin:12px auto 0;padding:0 max(4vw,14px)}
@@ -87,6 +95,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;flex:1}
   <label>Matchs notés min.<select id="min"></select></label>
   <label><span>Titu : <b id="tv"></b></span><input type="range" id="titu" min="0" max="100" step="10"></label>
   <label><span>Min/match : <b id="mv"></b></span><input type="range" id="mins" min="0" max="90" step="10"></label>
+  <div class="cote"><span>Cote : <b id="cv"></b></span><div class="dr"><input type="range" id="cmin" min="1" max="50" step="1" aria-label="Cote minimum"><input type="range" id="cmax" min="1" max="50" step="1" aria-label="Cote maximum"></div></div>
   <label>Club<select id="club"><option value="">Tous les clubs</option></select></label>
   <label class="chk"><input type="checkbox" id="ind"> Masquer les indispos</label>
 </section>
@@ -201,7 +210,8 @@ const fdate=v=>v instanceof Date?`${DAYS[v.getDay()]} ${p2(v.getDate())}/${p2(v.
 const truthy=v=>v===true||/^(true|vrai|oui|1)$/i.test(String(v??"").trim());
 const store={get(k,d){try{const v=localStorage.getItem("mpgm-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("mpgm-"+k,JSON.stringify(v))}catch(e){}}};
 
-let P=[],J=[],info="",st=Object.assign({pos:"A",from:1,to:0,min:null,sort:"cote",club:"",q:"",titu:0,mins:0,hideInd:false,back:"A"},store.get("st3",{}));
+let P=[],J=[],info="",st=Object.assign({pos:"A",from:1,to:0,min:null,sort:"cote",club:"",q:"",titu:0,mins:0,cmin:1,cmax:null,hideInd:false,back:"A"},store.get("st3",{}));
+let CM=50;
 let openN=null;
 
 function sheet(aoa){
@@ -262,14 +272,17 @@ function load(){
   fillF();draw();
 }
 function fillF(){
+  CM=Math.max(1,...P.map(p=>p.cote||0));if(st.cmax==null||st.cmax>CM)st.cmax=CM;if(st.cmin>st.cmax)st.cmin=1;
+  for(const id of["cmin","cmax"]){$(id).max=CM}$("cmin").value=st.cmin;$("cmax").value=st.cmax;
   const o=J.map((n,i)=>`<option value="${i+1}">J${n}</option>`).join("");
   $("from").innerHTML=o;$("to").innerHTML=o;$("from").value=st.from;$("to").value=st.to;
   const span=st.to-st.from+1;if(st.min==null||st.min>span)st.min=Math.ceil(span/2);
   $("min").innerHTML=Array.from({length:span+1},(_,i)=>`<option value="${i}">${i?i+" match"+(i>1?"s":""):"Aucun"}</option>`).join("");
   $("min").value=st.min;$("club").value=st.club;$("q").value=st.q;$("titu").value=st.titu;$("mins").value=st.mins;$("ind").checked=st.hideInd;
 }
-function labels(){$("tv").textContent=st.titu?`≥ ${st.titu} %`:"tous";$("mv").textContent=st.mins?`≥ ${st.mins} min`:"tous";
-  $("reset").hidden=!(st.titu||st.mins||st.club||st.hideInd||st.from>1||st.to<J.length)}
+function labels(){const lo=st.cmin>1,hi=st.cmax<CM;$("cv").textContent=lo||hi?`${st.cmin} à ${st.cmax}`:"toutes";
+  const dr=$("cmin").parentNode;dr.style.setProperty("--l",(st.cmin-1)/Math.max(1,CM-1));dr.style.setProperty("--r",(CM-st.cmax)/Math.max(1,CM-1));$("tv").textContent=st.titu?`≥ ${st.titu} %`:"tous";$("mv").textContent=st.mins?`≥ ${st.mins} min`:"tous";
+  $("reset").hidden=!(lo||hi||st.titu||st.mins||st.club||st.hideInd||st.from>1||st.to<J.length)}
 function calc(p){
   const w=p.m.slice(st.from-1,st.to).filter(Boolean).map(x=>x.n);
   const avg=w.length?w.reduce((a,b)=>a+b,0)/w.length:null;
@@ -362,8 +375,8 @@ function draw(){
   $("lv").innerHTML="";
   const ps=(POS.find(x=>x[0]===st.pos)||POS[3])[3],q=st.q.trim().toLowerCase();
   const L=P.filter(p=>ps.includes(p.p)&&(!st.club||p.club===st.club)&&(!q||(p.full||p.n).toLowerCase().includes(q))
-    &&(p.titu??0)>=st.titu&&(!st.mins||(p.tps??0)>=st.mins)&&!(st.hideInd&&p.ind)).map(p=>Object.assign({p},calc(p))).filter(x=>x.nb>=st.min).sort(srt);
-  $("sum").textContent=`${L.length} joueur${L.length>1?"s":""} · notes de J${J[st.from-1]} à J${J[st.to-1]}${st.titu?` · titu ≥ ${st.titu} %`:""}${st.mins?` · ≥ ${st.mins} min/match`:""}${st.hideInd?" · sans les indisponibles":""}`;
+    &&(p.titu??0)>=st.titu&&(!st.mins||(p.tps??0)>=st.mins)&&!(st.hideInd&&p.ind)&&(p.cote??0)>=st.cmin&&(p.cote??0)<=st.cmax).map(p=>Object.assign({p},calc(p))).filter(x=>x.nb>=st.min).sort(srt);
+  $("sum").textContent=`${L.length} joueur${L.length>1?"s":""} · notes de J${J[st.from-1]} à J${J[st.to-1]}${st.titu?` · titu ≥ ${st.titu} %`:""}${st.mins?` · ≥ ${st.mins} min/match`:""}${st.hideInd?" · sans les indisponibles":""}${st.cmin>1||st.cmax<CM?` · cote ${st.cmin} à ${st.cmax}`:""}`;
   $("list").innerHTML=hd+(L.length?L.map(x=>row(x,pid(x.p) in l.pl,l)).join(""):`<li class="empty">Aucun joueur ne correspond à ces filtres.</li>`);
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){st.pos=b.dataset.k;openN=null;lvMode="";draw()}});
@@ -385,12 +398,14 @@ $("lv").addEventListener("submit",e=>{e.preventDefault();const v=$("lname").valu
 $("lv").addEventListener("change",e=>{
   if(e.target.id==="lsel"){st.cur=e.target.value;lvMode="";draw()}});
 $("bar").onclick=()=>{if(st.pos==="*")st.pos=st.back||"A";else{st.back=st.pos;st.pos="*"}openN=null;lvMode="";draw();scrollTo({top:0})};
-$("reset").onclick=()=>{Object.assign(st,{from:1,to:J.length,min:null,titu:0,mins:0,club:"",hideInd:false});fillF();draw()};
+$("reset").onclick=()=>{Object.assign(st,{from:1,to:J.length,min:null,titu:0,mins:0,cmin:1,cmax:CM,club:"",hideInd:false});fillF();draw()};
 $("from").onchange=e=>{st.from=+e.target.value;if(st.to<st.from)st.to=st.from;st.min=null;fillF();draw()};
 $("to").onchange=e=>{st.to=+e.target.value;if(st.from>st.to)st.from=st.to;st.min=null;fillF();draw()};
 $("min").onchange=e=>{st.min=+e.target.value;draw()};
 $("titu").oninput=e=>{st.titu=+e.target.value;draw()};
 $("mins").oninput=e=>{st.mins=+e.target.value;draw()};
+$("cmin").oninput=e=>{st.cmin=Math.min(+e.target.value,st.cmax);e.target.value=st.cmin;draw()};
+$("cmax").oninput=e=>{st.cmax=Math.max(+e.target.value,st.cmin);e.target.value=st.cmax;draw()};
 $("ind").onchange=e=>{st.hideInd=e.target.checked;draw()};
 $("club").onchange=e=>{st.club=e.target.value;draw()};
 $("q").oninput=e=>{st.q=e.target.value;draw()};

@@ -170,6 +170,20 @@ body.inlist .flt,body.inlist .srch,body.inlist .sum{display:none}
 .res h4{margin:12px 0 2px;font:700 16px "Barlow Condensed";color:var(--mut)}
 .cr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
 .cr span{color:var(--mut);font-size:13px}.cr .tag{color:#fff;text-align:center}.cr em{font:700 18px "Barlow Condensed";font-style:normal;white-space:nowrap}
+.riv{margin-bottom:10px;padding:10px;border-radius:10px;border:2px solid var(--a)}
+.riv h3{margin:0 0 6px;font:700 18px "Barlow Condensed"}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.rv b{display:block;font-size:15px}.rv span{font-size:12.5px;color:var(--mut)}.rv em{font:700 19px "Barlow Condensed";font-style:normal;white-space:nowrap}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.tg2 div{background:var(--card);border-radius:8px;padding:6px 8px}
+.tg2 b{display:block;font:800 22px/1.1 "Barlow Condensed"}.tg2 div:first-child b{color:var(--up)}.tg2 span{font-size:12px;color:var(--mut)}
+.warn{margin:8px 0 0;padding:8px;border-radius:8px;background:#f6d3cd;color:#9b2516;font-size:13px;font-weight:600}
+.tag.hot{background:var(--a)}.tag.dup{background:#8a6d00}.tag.ok2{background:var(--hi)}
+.sw{margin-top:10px;padding:8px 10px;border-radius:8px;background:#fff1c9;color:#6b4e00;font-size:13px}.sw p{margin:2px 0}
+.chk2{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13.5px!important;color:var(--ink)!important}.chk2 input{width:22px;height:22px;accent-color:var(--pitch)}
+.szr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac{padding:10px 0;border-top:1px solid var(--line)}.ac h4{margin:0 0 6px;font:700 18px "Barlow Condensed"}.ac p{margin:4px 0;font-size:13.5px}
+.am{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.am span{font-size:11.5px;color:var(--mut);line-height:1.2}.am b{display:block;font:700 18px "Barlow Condensed";color:var(--ink)}
+.pb{display:flex;height:18px;border-radius:5px;overflow:hidden;margin:8px 0}.pb i{display:grid;place-items:center;font:700 10.5px Barlow;color:#fff;font-style:normal;white-space:nowrap;overflow:hidden}
 .pr{display:grid;gap:4px;font-size:13px;color:var(--mut);margin-bottom:10px;max-width:260px}
 .pr input{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;width:110px}
 </style>
@@ -327,6 +341,25 @@ const cur=()=>lists.find(l=>l.id===st.cur)||lists[0];
 const saveL=()=>store.set("lists",lists);
 const pid=p=>p.n+"|"+p.club;
 /* 1. enchère conseillée : Q2 = la moitié des achats passés se sont faits en dessous ; Q3 = les trois quarts */
+/* profils des adversaires (25 mercatos, Ligue à 6 et Ligue à 8) */
+const PROF={"Cuitass":{"name":"Cuitass FC","mult":{"G":[2.0,2.32],"D":[1.25,1.71],"M":[1.55,2.55],"A":[2.71,3.95]},"star":[1.38,2.24],"p100":80,"mx":112,"mxhi":139,"plan":{"G":5,"D":14,"M":28,"A":54},"t1":75,"over":26,"lost":11.1,"after":27,"fet":{"Tagliafico":[9,15],"Vanderson":[9,22],"Nicolaisen":[9,13],"Golovin":[8,76],"Aguilar":[8,16],"Nuno Mendes":[7,17],"Chevalier":[7,21],"Hakimi":[6,39],"Doumbia":[6,20],"Köhn":[6,16],"Todibo":[6,25],"Clauss":[5,36],"Frankowski":[5,29],"Mama Baldé":[5,59],"Simon":[5,47],"Merlin":[4,19],"Sulc":[4,64],"Haraldsson":[4,36],"Balogun":[4,72],"Kebbal":[3,49],"Cresswell":[3,18],"Lala":[3,13],"Le Douaron":[3,29],"Ndiaye":[3,19],"Kvaratskhelia":[3,106]},"clubs":{"Brest":0.62,"Lille":0.73,"Lyon":1.52,"Marseille":0.62,"Nice":1.81},"cur":{"Aguerd":9,"Aguilar":8,"Allevinah":22,"Bacher":9,"Brahimi":10,"Clauss":14,"Coppola":14,"Cresswell":13,"Dier":15,"Diop":14,"Doumbia":20,"Doué":56,"Frankowski":22,"Ganiou":17,"Gboho":24,"Giroud":57,"Gouiri":98,"Haraldsson":36,"Hrádecky":15,"Idumbo":6,"Kebbal":43,"Kvaratskhelia":106,"Köhn":7,"Le Bris":10,"Le Douaron":10,"Lepaul":120,"Lloris":11,"Mafouta":49,"Makengo":20,"Minamino":1,"Nakamura":20,"Nicolaisen":13,"Openda":101,"Pacho":14,"Sinayoko":54,"Szymanski":29,"Tagliafico":8,"Todibo":25,"Tolisso":54,"Vanderson":10,"Wahi":36,"Yassine":41,"van den Boomen":16},"leagues":["L6","L8"]},"Crew":{"name":"Crew FC","mult":{"G":[1.14,1.25],"D":[1.46,1.89],"M":[1.8,2.39],"A":[2.13,4.27]},"star":[1.68,2.22],"p100":70,"mx":107,"mxhi":118,"plan":{"G":5,"D":19,"M":29,"A":47},"t1":66,"over":27,"lost":10.3,"after":35,"fet":{"Anthony Lopes":[18,20],"Hakimi":[13,31],"Simon":[13,40],"Dembélé":[11,112],"Pacho":[9,18],"Golovin":[8,50],"Ruiz":[7,33],"Le Bris":[6,14],"Descamps":[6,7],"Vanderson":[6,23],"Nuno Mendes":[6,23],"Sulc":[5,40],"Gomes":[5,19],"Mousa Al Tamari":[5,38],"Marquinhos":[5,28],"Doué":[5,58],"Minamino":[4,35],"Nuamah":[4,34],"Morton":[4,23],"João Neves":[3,29],"Giroud":[3,84],"Ganiou":[3,19],"Akpa":[3,21],"Kebbal":[3,50],"Lepaul":[3,95]},"clubs":{"Lorient":2.27,"Lyon":1.53,"Paris":1.41,"Strasbourg":1.42},"cur":{"Amo-Ameyaw":11,"Anthony Lopes":16,"Athekame":13,"Balogun":20,"Boudache":13,"Bourabaa":10,"Clauss":14,"Clinton Mata":14,"Coppola":17,"Cásseres":15,"Dembélé":106,"Dier":18,"Diop":15,"Doukouré":11,"Doué":50,"Frankowski":8,"Ganiou":19,"Giroud":84,"Golovin":16,"Gueye":15,"Hakimi":19,"Haraldsson":45,"Ivanovic":39,"João Neves":20,"Jörgensen":16,"Kebbal":19,"Kvaratskhelia":76,"Le Bris":11,"Lemaître":7,"Lepaul":95,"Locko":10,"Mafouta":24,"Magnetti":28,"Makengo":20,"Mbappé":15,"Morton":13,"Mousa Al Tamari":38,"Nkambadio":7,"Nuamah":34,"Nuno Mendes":22,"Openda":93,"Otávio":12,"Pacho":17,"Pagis":24,"Perraud":14,"Piekutowski":7,"Pona":7,"Ruiz":26,"Samba":17,"Saud Abdulhamid":25,"Simon":13,"Sulc":34,"Torres":66,"Trapp":17,"Yassine":47,"Édouard":70},"leagues":["L6","L8"]},"Vallacovid":{"name":"Vallacovid / procuration","mult":{"G":[1.07,1.32],"D":[1.5,2.45],"M":[2.03,2.71],"A":[2.36,3.49]},"star":[1.11,2.15],"p100":50,"mx":92,"mxhi":126,"plan":{"G":6,"D":19,"M":32,"A":43},"t1":59,"over":24,"lost":12.9,"after":44,"fet":{"Blas":[9,40],"Golovin":[7,38],"Gouiri":[7,103],"Simon":[7,29],"Samba":[7,33],"Frankowski":[6,24],"Vitinha":[6,63],"Zakaria":[6,38],"João Neves":[5,42],"Gradit":[5,15],"Chardonnet":[5,16],"Lees-Melou":[5,48],"Clauss":[5,37],"Alexsandro":[5,21],"Doumbia":[4,42],"Thomasson":[4,22],"Thauvin":[4,74],"Lloris":[4,16],"Lala":[4,18],"Mousa Al Tamari":[4,19],"Sinayoko":[4,71],"Marquinhos":[4,28],"Bakwa":[3,41],"Gallon":[3,9],"Diouf":[3,23]},"clubs":{"Lille":1.43,"Marseille":0.75,"Paris":0.58,"Rennes":1.45,"Strasbourg":1.35},"cur":{"Alexsandro":9,"André":12,"Anthony Lopes":16,"Bacher":19,"Bakwa":38,"Bentaleb":16,"Biumla":1,"Blas":31,"Brunner":24,"Cagnon":4,"Camara":17,"Chardonnet":10,"Coulibaly":38,"Cásseres":20,"Dier":21,"Diop":12,"Doumbia":42,"Flávio Nazinho":15,"Frankowski":19,"Gomis":1,"Gouiri":103,"Harder":12,"Jørgensen":13,"Labeau Lascary":23,"Lala":12,"Lees-Melou":28,"Lepaul":122,"Locko":18,"Mafouta":32,"Mama Baldé":11,"Marchetti":16,"Mbappé":23,"Ndiaye":23,"Ngoy":20,"Openda":87,"Patouillet":8,"Pona":7,"Rabillard":13,"Rongier":31,"Ruiz":70,"Russell-Rowe":11,"Sané":19,"Sasso":10,"Saud Abdulhamid":20,"Sbaï":23,"Selvik":15,"Sima":38,"Sinayoko":71,"Talbi":14,"Thauvin":74,"Tiago Santos":16,"Tolisso":55,"Yassine":21,"Zakaria":18,"Édouard":67},"leagues":["L6","L8"]},"Bigoud":{"name":"Bigoud / Muscle","mult":{"G":[1.88,3.75],"D":[1.5,2.16],"M":[2.0,2.64],"A":[2.0,2.79]},"star":[1.37,1.89],"p100":10,"mx":71,"mxhi":116,"plan":{"G":10,"D":20,"M":32,"A":38},"t1":66,"over":22,"lost":15.5,"after":41,"fet":{"Golovin":[17,58],"Blas":[12,47],"Dembélé":[12,67],"Lala":[12,21],"Faivre":[11,45],"Akliouche":[9,67],"Boudaoui":[8,16],"Nuno Mendes":[8,29],"Haraldsson":[6,42],"Balogun":[6,45],"Lees-Melou":[6,32],"Simon":[6,37],"Merlin":[6,21],"Doué":[6,58],"Özer":[6,33],"Hernández":[6,22],"Gomes":[6,21],"Bakwa":[5,29],"Chevalier":[5,36],"Igor Paixão":[5,58],"Restes":[5,29],"Vanderson":[5,16],"Emerson":[4,17],"Cásseres":[4,17],"Abdelli":[4,25]},"clubs":{"Brest":0.65,"Lille":1.68,"Lyon":0.43,"Marseille":1.53,"Monaco":1.36,"Paris":1.28,"Paris FC":0.43,"Strasbourg":1.5,"Toulouse":2.08},"cur":{"Abline":28,"Akliouche":35,"Arcus":13,"Athekame":19,"Bakwa":22,"Bernardeau":23,"Brunner":19,"Cornelius":9,"Cresswell":19,"Diop":18,"Doumbia":48,"Emerson":16,"Fati":23,"Flávio Nazinho":37,"Golovin":28,"Harit":11,"Igor Paixão":58,"Kebbal":27,"Lala":14,"Lopez":22,"Mbappé":21,"Nanasi":39,"Nuno Mendes":29,"Ortega":19,"Restes":29,"Skóras":25,"Soumaré":24,"Szymanski":22,"Teze":14,"Tiago Santos":29,"Torres":82,"Traoré":12,"Ueda":35,"Yassine":20,"Özer":33},"leagues":["L6","L8"]},"Breizh'île":{"name":"Breizh'île","mult":{"G":[1.07,1.44],"D":[1.75,2.54],"M":[1.72,2.31],"A":[1.6,3.68]},"star":[0.97,1.6],"p100":10,"mx":81,"mxhi":112,"plan":{"G":7,"D":27,"M":33,"A":32},"t1":72,"over":26,"lost":15.8,"after":33,"fet":{"Vitinha":[15,80],"Ajorque":[6,46],"Marquinhos":[6,28],"André":[6,35],"Højbjerg":[6,39],"Gouiri":[5,90],"Niakhaté":[5,20],"Udol":[5,56],"Samba":[5,32],"Lees-Melou":[4,45],"Hakimi":[4,58],"Tolisso":[4,35],"Igamane":[4,25],"Diouf":[4,25],"Dembélé":[4,112],"Clinton Mata":[4,18],"Risser":[4,26],"Thauvin":[4,77],"Nanasi":[4,43],"Magnetti":[3,30],"Alexsandro":[3,16],"Lala":[3,30],"Blas":[3,39],"Chardonnet":[3,24],"Simon":[3,35]},"clubs":{"Lens":1.46,"Marseille":1.26,"Paris FC":0.76},"cur":{"Abdelli":11,"Ajorque":46,"Alexsandro":9,"Archer":7,"Beraldo":20,"Brunner":13,"Camara":20,"Chergui":37,"Clinton Mata":14,"Cásseres":17,"Dembélé":34,"Dier":28,"Diogo Sousa":7,"Flávio Nazinho":31,"Giroud":50,"Godts":10,"Gomes":8,"Gorgelin":7,"Gouiri":90,"Gueye":30,"Højbjerg":38,"Idumbo":6,"Ivanovic":17,"Kebbal":38,"Labeau Lascary":35,"Lees-Melou":32,"Mafouta":23,"Magnetti":30,"Mandza":5,"Marchetti":12,"Marquinhos":27,"Namaso":25,"Nanasi":43,"Niakhaté":20,"Nuamah":9,"Openda":65,"Pagis":24,"Reyna":16,"Ripart":10,"Risser":23,"Russell-Rowe":28,"Sagnan":5,"Samatta":21,"Saud Abdulhamid":22,"Sbaï":13,"Sima":12,"Thauvin":77,"Torres":75,"Udol":28,"Vitinha":48,"Zakaria":39},"leagues":["L6","L8"]},"ti-poussin":{"name":"ti-poussin","mult":{"G":[1.13,1.23],"D":[1.3,2.24],"M":[1.5,2.2],"A":[2.97,4.57]},"star":[1.18,2.97],"p100":40,"mx":95,"mxhi":112,"plan":{"G":7,"D":18,"M":32,"A":43},"t1":68,"over":29,"lost":11.6,"after":37,"fet":{"Abdelli":[4,31],"Doué":[4,60],"Cásseres":[4,30],"Hakimi":[4,36],"Cresswell":[3,24],"Bombito":[3,11],"Minamino":[3,36],"Ngoy":[3,15],"Vitinha":[3,54]},"clubs":{"Marseille":1.31,"Nice":1.43,"Paris":1.52,"Paris FC":0.51,"Rennes":0.78,"Toulouse":2.49},"cur":{"Allevinah":12,"Bernardeau":10,"Buadés":10,"Bulatovic":8,"Clauss":25,"Coulibaly":16,"Cásseres":30,"Descamps":7,"Diop":37,"Doué":37,"Greif":27,"Hakimi":18,"Harit":7,"Ivanovic":19,"Kebbal":20,"Koné":12,"Kouassi":14,"Kvaratskhelia":85,"Marquinhos":13,"Mbow":12,"McKenzie":12,"Monfray":12,"Mousa Al Tamari":32,"Ngoy":15,"Niakhaté":16,"Nuno Mendes":21,"Rabillard":14,"Restes":16,"Reyna":29,"Ripart":11,"Sulc":20,"Thauvin":60,"Torres":92,"Trapp":19,"Yassine":22},"leagues":["L8"]},"FC Audrey":{"name":"FC Audrey","mult":{"G":[1.26,1.64],"D":[1.56,2.08],"M":[1.43,2.06],"A":[0.99,1.37]},"star":[0.87,1.07],"p100":0,"mx":32,"mxhi":86,"plan":{"G":12,"D":17,"M":41,"A":30},"t1":55,"over":18,"lost":17.2,"after":52,"fet":{"Golovin":[5,28],"Ajorque":[4,37],"Akliouche":[4,39],"Chevalier":[4,42],"Balogun":[4,21],"Doumbia":[4,20],"Doué":[4,59],"Zakaria":[4,24],"Minamino":[4,26],"Blas":[3,25],"Chardonnet":[3,17],"Magnetti":[3,21],"Locko":[3,12],"Ruiz":[3,31],"Samba":[3,20],"Sulc":[3,31],"Zaïre-Emery":[3,35]},"clubs":{"Brest":2.44,"Lens":0.41,"Lille":0.6,"Lyon":0.77,"Marseille":0.7,"Monaco":1.81,"Rennes":1.56},"cur":{"Ajorque":37,"Aït Boudlal":11,"Bakwa":17,"Biereth":26,"Blas":25,"Camara":20,"Coppola":14,"Cresswell":17,"El Ouazzani":17,"Golovin":21,"Haraldsson":23,"Le Guen":9,"Lepaul":86,"Locko":12,"Merlin":14,"Mousa Al Tamari":26,"Namaso":15,"Ndjantou":1,"Otávio":13,"Pacho":25,"Pagis":26,"Perraud":17,"Rongier":33,"Ruiz":27,"Safonov":18,"Samba":17,"Sané":22,"Sinayoko":27,"Sulc":31,"Thomasson":20,"Torres":29,"Trapp":21,"Udol":17,"Weah":12,"Zaïre-Emery":26,"Zogbé":1,"Özer":19},"leagues":["L8"]},"_me":{"mult":{"G":[1.14,1.19],"D":[1.4,1.75],"M":[2.14,3.06],"A":[1.92,2.84]},"over":29}};
+const LG={L6:"Ligue à 6",L8:"Ligue à 8"};
+function rivals(p){const l=cur();if(!l.lg)return null;const g=grp(p),c=p.cote||1,star=c>=25&&(g==="A"||g==="M"),out=[];
+  for(const k in PROF){if(k==="_me")continue;const r=PROF[k];if(!r.leagues.includes(l.lg))continue;
+    let s=0;const why=[];const f=r.fet[p.n],cu=r.cur[p.n],lift=r.clubs[p.club];
+    if(f){s+=1+Math.min(3,f[0]/3);why.push(`visé lors de ${f[0]} mercatos (jusqu'à ${f[1]} M€)`)}
+    if(cu){s+=1.5;why.push(`${cu} M€ proposés cette saison`)}
+    if(lift>=1.25){s+=.7;why.push(`aime ${p.club}`)}else if(lift&&lift<=.8)s-=.7;
+    s+=(r.plan[g]-25)/25;
+    if(star){s+=r.p100/50;if(r.p100>=50)why.push(`chasse les stars (${r.p100} % des saisons à 100 M€+)`)}
+    const m=star&&r.star[0]?r.star:r.mult[g];const lo=Math.max(c,Math.round(c*m[0])),hi=Math.max(lo,Math.round(c*m[1]));
+    if(s>=1.5)out.push({k,name:r.name,s,why,lo,hi})}
+  out.sort((a,b)=>b.s-a.s);const top=out.slice(0,3);
+  const me=PROF._me.mult[grp(p)],habit=Math.max(c,Math.round(c*me[0]));
+  const target=top.length?Math.max(c,Math.max(...top.map(x=>x.lo))+1):Math.max(c,Math.round(c*1.1));
+  const sure=top.length?Math.max(target,Math.max(...top.map(x=>x.hi))+1):target;
+  return{top,target,sure,habit,hot:out.filter(x=>x.s>=2.5).length};
+}
 function advice(p){const l=cur(),z=p.qs&&((p.qs[l.size]&&p.qs[l.size][0]!=null)?p.qs[l.size]:p.qs.all);
   if(!z||z[0]==null||z[1]==null)return null;const c=p.cote||1;return{j:Math.max(c,Math.round(z[0])),s:Math.max(c,Math.round(z[1]))}}
 /* 2. plan B : même poste, moins cher, titulaire au moins une fois sur deux */
@@ -339,22 +372,39 @@ function cval(x){if(st.cCrit==="form"){const l5=x.last.map(i=>x.p.m[i].n);return
   if(st.cCrit==="but")return x.avg==null?null:x.avg+1.5*(x.p.but||0)/Math.max(1,x.nb);return x.avg}
 function ccost(p){if(st.cPrice==="cote")return p.cote;const a=advice(p);return a?(st.cPrice==="s"?a.s:a.j):p.cote}
 function compose(){
-  const l=cur(),need={...MIN},lk=[];let B=500;
-  for(const p of P){const id=pid(p);if(id in l.pl){lk.push(p);need[grp(p)]--;B-=l.pl[id]??ccost(p)??0}}
-  const minNb=Math.ceil((st.to-st.from+1)/3),pool={G:[],D:[],M:[],A:[]};
-  for(const p of P){if(pid(p) in l.pl||p.ind||(p.titu??0)<st.cTitu)continue;const x=Object.assign({p},calc(p));if(x.nb<minNb)continue;
-    x.v=cval(x);x.c=ccost(p);if(x.v!=null&&x.c!=null)pool[grp(p)].push(x)}
-  let sel=[];for(const k in pool){pool[k].sort((a,b)=>b.v-a.v);const n=Math.max(0,need[k]);if(pool[k].length<n)return{err:`Pas assez de ${POS.find(z=>z[0]===k)[1].toLowerCase()} avec ces critères.`};sel.push(...pool[k].slice(0,n))}
+  const l=cur(),need={...MIN},lk=[],sty=st.cStyle!==false,lkc={G:new Set(),D:new Set(),M:new Set(),A:new Set()};let B=500;
+  for(const p of P){const id=pid(p);if(id in l.pl){lk.push(p);need[grp(p)]--;lkc[grp(p)].add(p.club);B-=l.pl[id]??ccost(p)??0}}
+  const minNb=Math.ceil((st.to-st.from+1)/3),pool={G:[],D:[],M:[],A:[]},ok=p=>!(pid(p) in l.pl)&&!p.ind;
+  for(const p of P){const g=grp(p);if(!ok(p)||(p.titu??0)<st.cTitu)continue;if(sty&&g!=="G"&&lkc[g].has(p.club))continue;
+    const x=Object.assign({p},calc(p));if(x.nb<minNb)continue;x.v=cval(x);x.c=ccost(p);x.club=p.club;x.ps=[{p,c:x.c,v:x.v}];if(x.v!=null&&x.c!=null)pool[g].push(x)}
+  const backup=club=>P.filter(q=>grp(q)==="G"&&q.club===club&&ok(q)).sort((a,b)=>(a.titu??0)-(b.titu??0)||(a.cote??0)-(b.cote??0));
+  let fixed=[];
+  if(sty){const gk=lk.filter(p=>grp(p)==="G");
+    if(gk.length===1&&need.G>0){const bk=backup(gk[0].club).find(q=>q!==gk[0]);if(bk){fixed.push({p:bk,c:ccost(bk)||bk.cote||1,v:0});B-=fixed[0].c;need.G--}}
+    if(need.G>=2){pool.G=pool.G.map(x=>{const bk=backup(x.club).find(q=>q!==x.p);if(!bk)return null;const cb=ccost(bk)||bk.cote||1;
+      return Object.assign({},x,{c:x.c+cb,ps:[{p:x.p,c:x.c,v:x.v},{p:bk,c:cb,v:0}]})}).filter(Boolean);need.G=1}}
+  const clubOk=(sel,g,c,s)=>!sty||g==="G"||!sel.some(y=>y!==s&&grp(y.p)===g&&y.club===c.club);
+  let sel=[];for(const k in pool){pool[k].sort((a,b)=>b.v-a.v);let n=Math.max(0,need[k]);
+    for(const x of pool[k]){if(!n)break;if(clubOk(sel,k,x,null)){sel.push(x);n--}}
+    if(n>0)return{err:`Pas assez de ${POS.find(z=>z[0]===k)[1].toLowerCase()} avec ces critères${sty?" et ton style (clubs différents)":""}.`}}
   const tot=()=>sel.reduce((a,x)=>a+x.c,0);
   for(let it=0;tot()>B&&it<400;it++){let best=null;
-    for(const s of sel)for(const c of pool[grp(s.p)]){if(sel.includes(c)||c.c>=s.c)continue;const r=(s.v-c.v)/(s.c-c.c);if(!best||r<best.r)best={s,c,r}}
+    for(const s of sel){const g=grp(s.p);for(const c of pool[g]){if(sel.includes(c)||c.c>=s.c||!clubOk(sel,g,c,s))continue;const r=(s.v-c.v)/(s.c-c.c);if(!best||r<best.r)best={s,c,r}}}
     if(!best)return{err:"Impossible de tenir dans le budget avec ces critères."};sel[sel.indexOf(best.s)]=best.c}
   if(tot()>B)return{err:"Impossible de tenir dans le budget avec ces critères."};
   for(let it=0;it<400;it++){let best=null;const T=tot();
-    for(const s of sel)for(const c of pool[grp(s.p)]){if(sel.includes(c)||c.v<=s.v||T-s.c+c.c>B)continue;const g=c.v-s.v;if(!best||g>best.g||(g===best.g&&c.c<best.c.c))best={s,c,g}}
+    for(const s of sel){const g=grp(s.p);for(const c of pool[g]){if(sel.includes(c)||c.v<=s.v||T-s.c+c.c>B||!clubOk(sel,g,c,s))continue;const gg=c.v-s.v;if(!best||gg>best.g||(gg===best.g&&c.c<best.c.c))best={s,c,g:gg}}}
     if(!best)break;sel[sel.indexOf(best.s)]=best.c}
-  return{lk,sel,cost:500-B+tot(),left:B-tot()};
+  const flat=[...fixed,...sel.flatMap(x=>x.ps)];
+  return{lk,sel:flat,cost:500-B+tot()+fixed.reduce((a,x)=>a+x.c,0)-fixed.reduce((a,x)=>a+x.c,0),left:B-tot()};
 }
+/* style : un seul joueur par club et par ligne, deux gardiens du même club */
+function styleIssues(l){const by={G:{},D:{},M:{},A:{}},out=[];
+  for(const p of P)if(pid(p) in l.pl)(by[grp(p)][p.club]=by[grp(p)][p.club]||[]).push(p);
+  const nm={D:"en défense",M:"au milieu",A:"en attaque"};
+  for(const g of["D","M","A"])for(const c in by[g])if(by[g][c].length>1)out.push(`${by[g][c].length} joueurs de ${c} ${nm[g]} (${by[g][c].map(p=>p.n).join(", ")})`);
+  const gc=Object.keys(by.G);if(gc.length>1)out.push(`Tes gardiens ne sont pas du même club (${gc.join(", ")}) : ton remplaçant ne jouera pas si ton titulaire est absent.`);
+  return out}
 function lstat(l){
   const c={G:0,D:0,M:0,A:0};let cote=0,spent=0,n=0;
   for(const p of P){const id=pid(p);if(id in l.pl){n++;c[grp(p)]++;cote+=p.cote||0;spent+=l.pl[id]??p.cote??0}}
@@ -367,13 +417,15 @@ function row(x,inL,l){
   return`<li class="p${inL?" fav":""}${openN===id?" open":""}" data-n="${esc(id)}" style="--pc:var(${pc})">
 <div class="ph"><button class="av" style="--c1:${c1};--c2:${c2}" aria-label="${inL?"Retirer de":"Ajouter à"} ${esc(l.name)}"><span>${esc(p.n[0]||"")}</span><i class="${inL?"in":""}">${inL?"✓":"+"}</i></button>
 <div><div class="nm"><b>${esc(p.n)}</b> <span>${esc(rest)}</span></div>
-<div class="sub">${p.p!=="G"&&p.p!=="A"?`<span class="tag">${esc(p.p)}</span>`:""}${p.ind?'<span class="tag ind">Indispo</span>':""}<span class="cl">${esc(p.club)}</span></div></div>
+<div class="sub">${p.p!=="G"&&p.p!=="A"?`<span class="tag">${esc(p.p)}</span>`:""}${p.ind?'<span class="tag ind">Indispo</span>':""}${(()=>{const r=l.lg?rivals(p):null;return r&&r.hot>=2?`<span class="tag hot">Convoité ×${r.hot}</span>`:""})()}${(()=>{const g=grp(p),dup=P.some(q=>q!==p&&(pid(q) in l.pl)&&q.club===p.club&&grp(q)===g);return !dup?"":g==="G"?(inL?"":`<span class="tag ok2">Remplaçant de ton gardien</span>`):`<span class="tag dup">Déjà un ${esc(p.club)}</span>`})()}<span class="cl">${esc(p.club)}</span></div></div>
 <span class="pl">${fmt(p.cote,0)}${p.dc?`<i class="ar ${p.dc>0?"u":"d"}">${p.dc>0?"↑":"↓"}</i>`:""}</span>
 <span class="pl n ${cls(x.avg)}">${fmt(x.avg)}${x.trend?`<i class="ar ${x.trend>0?"u":"d"}">${x.trend>0?"↑":"↓"}</i>`:""}</span>
 <span class="pl">${fmt(p.but,0)}</span>
 <span class="pl ${p.titu==null?"na":""}">${p.titu==null?"–":fmt(p.titu,0)}</span>
 <div class="l5w">${strip(p,x.last)}</div></div>
-<div class="det">${openN===id?(()=>{const a=advice(p),al=alts(p);return`<div class="adv">${a?`<div><b>${a.j} M€</b><span>enchère jouable : la moitié des achats se font en dessous</span></div><div><b>${a.s} M€</b><span>enchère sûre : 3 achats sur 4 se font en dessous</span></div>`:`<p>Pas de données d'enchères pour ce joueur : sa cote (${fmt(p.cote,0)} M€) est le prix minimum.</p>`}</div>
+<div class="det">${openN===id?(()=>{const a=advice(p),al=alts(p),rv=rivals(p);return`${rv?`<div class="riv"><h3>Qui va le vouloir en ${LG[l.lg]} ?</h3>${rv.top.length?rv.top.map(x=>`<div class="rv"><div><b>${esc(x.name)}</b><span>${esc(x.why.join(" · ")||"poste qu'il cible souvent")}</span></div><em>${x.lo===x.hi?x.lo:`${x.lo}-${x.hi}`} M€</em></div>`).join(""):"<p>Aucun adversaire ne le cible particulièrement.</p>"}
+<div class="tg2"><div><b>${rv.target} M€</b><span>prix conseillé : bat l'offre habituelle de ces rivaux${rv.sure>rv.target?` · quasi sûr à ${rv.sure} M€`:""}</span></div><div><b>${rv.habit} M€</b><span>ce que tu proposerais d'habitude (cote × ${PROF._me.mult[grp(p)][0].toLocaleString("fr-FR")})</span></div></div>
+${inL&&price&&price>rv.target*1.15?`<p class="warn">Ton prix d'achat dépasse de ${Math.round(price-rv.target)} M€ le prix conseillé : c'est ta tendance à surpayer (+${PROF._me.over} % en moyenne).</p>`:""}</div>`:""}<div class="adv">${a?`<div><b>${a.j} M€</b><span>enchère jouable : la moitié des achats se font en dessous</span></div><div><b>${a.s} M€</b><span>enchère sûre : 3 achats sur 4 se font en dessous</span></div>`:`<p>Pas de données d'enchères pour ce joueur : sa cote (${fmt(p.cote,0)} M€) est le prix minimum.</p>`}</div>
 ${inL?`<label class="pr">Prix d'achat dans « ${esc(l.name)} »<span><input type="number" inputmode="numeric" min="1" class="price" value="${esc(price)}" placeholder="${a?a.j:fmt(p.cote,0)}"> M€</span></label>`:""}
 <div class="alt"><h3>Plan B moins cher</h3>${al.length?al.map(y=>`<div class="ar2"><div><b>${esc(y.p.n)}</b> <span>${esc(y.p.club)} · cote ${fmt(y.p.cote,0)} · titu ${fmt(y.p.titu,0)} %</span></div><span class="pl n ${cls(y.avg)}">${fmt(y.avg)}</span><button class="lb" data-add="${esc(pid(y.p))}" aria-label="Ajouter ${esc(y.p.n)}">+</button></div>`).join(""):"<p>Aucune alternative moins chère au même poste.</p>"}</div>`})():""}<div class="kv">
 <div><b>${p.tps==null?"–":fmt(p.tps,0)+" min"}</b><span>temps de jeu moyen par match</span></div>
@@ -398,18 +450,23 @@ function drawLV(){
 <button class="lb" data-a="new">+ Nouvelle</button></div>
 ${lvMode?`<form class="lvf" id="lvf"><input id="lname" maxlength="40" value="${lvMode==="ren"?esc(l.name):""}" placeholder="Nom de la liste (ex. ligue des potes)" required><button class="lb pri">${lvMode==="ren"?"Renommer":"Créer"}</button><button type="button" class="lb" data-a="cancel">Annuler</button></form>`:""}
 <div class="lvs"><div class="big2 ${s.ok?"ok":"ko"}">${s.ok?"Effectif complet":"Effectif incomplet"}<small>${s.n} joueur${s.n>1?"s":""} · minimum MPG : 2 G, 6 D, 6 M, 4 A</small></div>
-<div class="cks">${chips(s)}</div>
+<div class="cks">${chips(s)}</div>${(()=>{const w=styleIssues(l);return w.length?`<div class="sw">${w.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`:""})()}
 <div class="bud"><div><b>500 M€</b><span>budget MPG</span></div>
 <div><b>${fmt(s.spent,0)} M€</b><span>dépensés</span></div>
 <div><b class="${left<0?"neg":""}">${fmt(left,0)} M€</b><span>restants</span></div></div>
-<label class="sz">Taille de ta ligue (pour les enchères conseillées)<select id="lsize">${[["all","Toutes tailles"],["6","6 joueurs"],["8","8 joueurs"],["10","10 joueurs"]].map(([v,t])=>`<option value="${v}"${(l.size||"all")===v?" selected":""}>${t}</option>`).join("")}</select></label>
-<div class="lva"><button class="lb${lvMode==="comp"?" pri":""}" data-a="comp">Composer une équipe</button><button class="lb${st.saisie?" pri":""}" data-a="sai" aria-pressed="${!!st.saisie}">${st.saisie?"✓ Mode saisie MPG":"Mode saisie MPG"}</button><button class="lb" data-a="ren">Renommer</button>${lists.length>1?(lvMode==="del"?`<button class="lb dan" data-a="delok">Confirmer la suppression</button><button class="lb" data-a="cancel">Annuler</button>`:`<button class="lb" data-a="del">Supprimer la liste</button>`):""}</div></div>${lvMode==="comp"?drawComp(l):""}`;
+<div class="szr"><label class="sz">Adversaires de cette liste<select id="llg">${[["","Aucun profil"],["L6","Ligue à 6"],["L8","Ligue à 8"]].map(([v,t])=>`<option value="${v}"${(l.lg||"")===v?" selected":""}>${t}</option>`).join("")}</select></label><label class="sz">Taille de ta ligue (enchères conseillées)<select id="lsize">${[["all","Toutes tailles"],["6","6 joueurs"],["8","8 joueurs"],["10","10 joueurs"]].map(([v,t])=>`<option value="${v}"${(l.size||"all")===v?" selected":""}>${t}</option>`).join("")}</select></label></div>
+<div class="lva"><button class="lb${lvMode==="comp"?" pri":""}" data-a="comp">Composer une équipe</button>${l.lg?`<button class="lb${lvMode==="adv"?" pri":""}" data-a="adv">Adversaires</button>`:""}<button class="lb${st.saisie?" pri":""}" data-a="sai" aria-pressed="${!!st.saisie}">${st.saisie?"✓ Mode saisie MPG":"Mode saisie MPG"}</button><button class="lb" data-a="ren">Renommer</button>${lists.length>1?(lvMode==="del"?`<button class="lb dan" data-a="delok">Confirmer la suppression</button><button class="lb" data-a="cancel">Annuler</button>`:`<button class="lb" data-a="del">Supprimer la liste</button>`):""}</div></div>${lvMode==="comp"?drawComp(l):""}${lvMode==="adv"?drawAdv(l):""}`;
+}
+function drawAdv(l){
+  return`<div class="comp"><h3>Tes adversaires en ${LG[l.lg]}</h3><p class="d">Tendances sur 25 mercatos. Le multiplicateur est le prix proposé divisé par la cote.</p>`+Object.keys(PROF).filter(k=>k!=="_me"&&PROF[k].leagues.includes(l.lg)).map(k=>{const r=PROF[k],f=Object.entries(r.fet).slice(0,5).map(([n,v])=>`${esc(n)} (${v[0]})`).join(", "),cl=Object.entries(r.clubs).filter(([,v])=>v>=1.25).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,v])=>`${esc(n)} ×${v.toLocaleString("fr-FR")}`).join(", ");
+    return`<div class="ac"><h4>${esc(r.name)}</h4><div class="am"><span><b>${r.mx} M€</b>offre max T1</span><span><b>${r.p100} %</b>saisons à 100 M€+</span><span><b>${r.t1} %</b>gagnées au T1</span><span><b>${r.after} %</b>dépensé après le T1</span></div><div class="pb">${["G","D","M","A"].map(g=>`<i style="width:${r.plan[g]}%;background:var(--${{G:"g",D:"d",M:"m",A:"a"}[g]})">${r.plan[g]>=10?g+" "+r.plan[g]:""}</i>`).join("")}</div><p><b>Attaquants</b> : cote × ${r.mult.A[0].toLocaleString("fr-FR")} en médiane · <b>milieux</b> : × ${r.mult.M[0].toLocaleString("fr-FR")} · <b>défenseurs</b> : × ${r.mult.D[0].toLocaleString("fr-FR")}</p><p><b>Fétiches</b> : ${f||"–"}</p><p><b>Clubs</b> : ${cl||"–"}</p></div>`}).join("")+`</div>`;
 }
 function drawComp(l){
   const n=lstat(l).n;
   let h=`<div class="comp"><h3>Composer une équipe</h3><p class="d">L'appli complète ${n?`${n>1?`les ${n} joueurs`:"le joueur"} de « ${esc(l.name)} »`:"une équipe"} jusqu'à 2 G, 6 D, 6 M, 4 A en restant dans 500 M€. Indisponibles exclus.</p>
 <div class="cg"><label>Critère<select id="ccrit">${[["avg","Note moyenne"],["form","Forme (5 derniers)"],["but","Note + buts"]].map(([v,t])=>`<option value="${v}"${st.cCrit===v?" selected":""}>${t}</option>`).join("")}</select></label>
 <label>Prix utilisé<select id="cprice">${[["j","Enchère jouable"],["s","Enchère sûre"],["cote","Cote"]].map(([v,t])=>`<option value="${v}"${st.cPrice===v?" selected":""}>${t}</option>`).join("")}</select></label>
+<label class="chk2"><input type="checkbox" id="cstyle"${st.cStyle!==false?" checked":""}> Mon style : 1 joueur par club et par ligne, gardien + son remplaçant</label>
 <label>Titu minimum<select id="ctitu">${[0,50,70,80,90].map(v=>`<option value="${v}"${st.cTitu===v?" selected":""}>${v?v+" %":"Aucun"}</option>`).join("")}</select></label></div>
 <button class="lb pri" data-a="run">Lancer</button>`;
   if(comp&&comp.err)h+=`<p class="err">${esc(comp.err)}</p>`;
@@ -466,6 +523,7 @@ $("lv").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)
   if(a==="cancel"){lvMode="";drawLV();return}
   if(a==="sai"){st.saisie=!st.saisie;draw();return}
   if(a==="comp"){lvMode=lvMode==="comp"?"":"comp";comp=null;drawLV();return}
+  if(a==="adv"){lvMode=lvMode==="adv"?"":"adv";drawLV();return}
   if(a==="run"){comp=compose();drawLV();return}
   if((a==="save"||a==="fill")&&comp&&!comp.err){const keep=st.cPrice!=="cote";
     const tgt=a==="save"?{id:"l"+Date.now(),name:"Équipe proposée",budget:500,pl:{...l.pl}}:l;
@@ -477,9 +535,11 @@ $("lv").addEventListener("submit",e=>{e.preventDefault();const v=$("lname").valu
   lvMode="";saveL();draw()});
 $("lv").addEventListener("change",e=>{
   if(e.target.id==="lsel"){st.cur=e.target.value;lvMode="";comp=null;draw()}
+  if(e.target.id==="llg"){const l=cur();l.lg=e.target.value;if(l.lg)l.size=l.lg==="L6"?"6":"8";saveL();comp=null;draw()}
   if(e.target.id==="lsize"){cur().size=e.target.value;saveL();comp=null;draw()}
   if(e.target.id==="ccrit"){st.cCrit=e.target.value;comp=null;drawLV()}
   if(e.target.id==="cprice"){st.cPrice=e.target.value;comp=null;drawLV()}
+  if(e.target.id==="cstyle"){st.cStyle=e.target.checked;comp=null;drawLV()}
   if(e.target.id==="ctitu"){st.cTitu=+e.target.value;comp=null;drawLV()}});
 $("bar").onclick=()=>{if(st.pos==="*")st.pos=st.back||"A";else{st.back=st.pos;st.pos="*"}openN=null;lvMode="";draw();scrollTo({top:0})};
 $("reset").onclick=()=>{Object.assign(st,{from:1,to:J.length,titu:0,mins:0,cmin:1,cmax:CM,club:"",hideInd:false});fillF();draw()};
